@@ -1,0 +1,162 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[{Alon's two-thirds conjecture for $[2,1^{n-2}]$}]{Alon's two-thirds conjecture for the representation $[2,1^{n-2}]$ of the symmetric group}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,\newline The Hebrew University of Jerusalem, Jerusalem, Israel.\newline Work done while in research partnership with Axia (BRAG Research Partnership).}
+
+\begin{document}
+\begin{abstract}
+For a weighted graph $G$ on $n$ vertices and an irreducible representation $\rho_\mu$ of $S_n$, let $\lambda(G,\mu)$ be the smallest eigenvalue of $\sum_{i<j}w_{ij}(I-\rho_\mu((i\,j)))$. Alon conjectured that $\lambda(G,\tau)\ge\frac23\lambda(G,\sigma)$ whenever the partition $\sigma$ of $n$ dominates the partition $\tau$ and $\sigma$ is not the one-row partition $[n]$. We prove the conjecture for $\tau=[2,1^{n-2}]$ and every weighted graph. Both sides are compared with the single quantity $2W-\max_{uv}(d_u+d_v)$, where the maximum is over the edges $uv$ of $G$, $W$ is the total weight and $d_u$ is the weighted degree of $u$.
+\end{abstract}
+
+\subjclass[2020]{Primary 20C30; Secondary 05C50, 60J27}
+\keywords{interchange process, spectral gap, Aldous order, representations of the symmetric group}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G$ be a graph on the vertex set $V=\{1,\dots,n\}$ with nonnegative edge weights $w_{ij}=w_{ji}$, total weight $W=\sum_{i<j}w_{ij}$ and weighted degrees $d_u=\sum_{v}w_{uv}$; write $v\sim u$ when $w_{uv}>0$. For a partition $\mu\vdash n$ let $\rho_\mu$ be the irreducible representation of $S_n$ indexed by $\mu$, realised by real orthogonal matrices (Young's orthogonal form), with dimension $f_\mu$ and character $\chi_\mu$. Put
+\[
+L(G,\mu)=\sum_{i<j}w_{ij}\bigl(I-\rho_\mu((i\,j))\bigr),\qquad\lambda(G,\mu)=\lambda_{\min}L(G,\mu).
+\]
+The matrix $L(G,\mu)$ is symmetric and positive semidefinite. Let $L_G=D_G-A_G$ be the graph Laplacian, where $D_G$ is the diagonal matrix of degrees and $A_G=(w_{ij})$. For $\mu=[n-1,1]$ the eigenvalues of $L(G,\mu)$ are those of $L_G$ on the vectors orthogonal to the constant vector, so $\lambda(G,[n-1,1])$ is the spectral gap of the random walk on $G$. Caputo, Liggett and Richthammer \cite{clr} proved Aldous' conjecture that $\lambda(G,[n-1,1])\le\lambda(G,\mu)$ for every $\mu\ne[n]$; thus $\lambda(G,[n-1,1])$ is also the spectral gap of the interchange process on $G$.
+
+Alon \cite[Theorem~1.4]{alon} proved that $\lambda(G,\tau)\ge n^{-3}\lambda(G,\sigma)$ for every weighted graph $G$ and all nontrivial partitions $\sigma\trianglerighteq\tau$, where $\trianglerighteq$ is the dominance order, and conjectured that $n^{-3}$ can be replaced by $2/3$ \cite[Conjecture~1.5]{alon}: for all $\sigma,\tau\vdash n$ with $[n]\ne\sigma\trianglerighteq\tau$,
+\begin{equation}\label{eq:conj}
+\lambda(G,\tau)\ge\tfrac23\lambda(G,\sigma).
+\end{equation}
+He proved \eqref{eq:conj} for quasi-complete graphs, in which $w_{ij}$ depends only on $\max\{i,j\}$ and the spectrum is given by the contents of standard tableaux \cite[Theorem~4.4]{alon}, and showed that the constant $2/3$ is attained for even $n$ by the unweighted star, with $\sigma=[2^{n/2}]$ and $\tau=[2,1^{n-2}]$ \cite[Theorem~4.5]{alon}. The inequality \eqref{eq:conj} holds with constant $1$ whenever $\sigma$ lies above $\tau$ in the Aldous order of \cite{ak}, that is, $\lambda(G,\tau)\ge\lambda(G,\sigma)$ for every $G$ \cite[\S1.1]{alon}. For $\tau=[2,1^{n-2}]$ the known instances are the hooks $\sigma$, since Bacher \cite{bacher} showed that the eigenvalues of $L(G,[n-k,1^k])$ are the sums of $k$ distinct eigenvalues of $L(G,[n-1,1])$, so that $\lambda(G,[n-k,1^k])$ is nondecreasing in $k$ (see also \cite[Appendix~A]{ak}), and the partitions with $\sigma_1\ge n-k$ when $n\ge4k^2+4k$, by the theorem stated in the introduction of \cite{ak} (whose condition on $\tau$, a first column of at least $n-k$ boxes, holds for $\tau=[2,1^{n-2}]$). It fails with constant $1$ for $\sigma=[2,2,1^{n-4}]$ \cite[Corollary~1]{ak}, so for this $\tau$ no comparison with constant $1$ gives \eqref{eq:conj}, and the explicit spectra behind the quasi-complete case are not available for general weights.
+
+We write $\nu=[2,1^{n-2}]$ and prove \eqref{eq:conj} for $\tau=\nu$ and every weighted graph. Both sides are bounded by one quantity of the graph:
+\begin{equation}\label{eq:idea}
+\lambda(G,\mu)\;\le\;\tfrac32\Bigl(2W-\max_{w_{uv}>0}(d_u+d_v)\Bigr)\;\le\;\tfrac32\,\lambda(G,\nu)\qquad(\mu\ne[n],[1^n]).
+\end{equation}
+The right inequality holds because $\rho_\nu$ is the sign twist of $\rho_{[n-1,1]}$, so that $\lambda(G,\nu)=2W-\lambda_{\max}(L_G)$, combined with the Anderson--Morley bound $\lambda_{\max}(L_G)\le\max_{w_{uv}>0}(d_u+d_v)$ \cite{am}. For the left inequality, $L(G,\mu)$ is evaluated on the normalised projector onto the $+1$ eigenspace of the transposition at an edge $uv$. Each edge meeting $\{u,v\}$ in one vertex then contributes a constant $c_\mu$ depending on two character ratios of $\rho_\mu$, and $c_\mu\le3/2$ because the subspace of $\rho_\mu$ fixed by $S_3$ has nonnegative dimension.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge3$ and $\mu\vdash n$ with $\mu\ne[n],[1^n]$. For every weighted graph $G$ on $n$ vertices with at least one edge, \eqref{eq:idea} holds. In particular $\lambda(G,\nu)\ge\frac23\lambda(G,\mu)$.
+\end{theorem}
+
+Every $\mu\ne[1^n]$ has $\mu_1\ge2$ and therefore dominates $\nu$, so Theorem~\ref{thm:main} is \eqref{eq:conj} for $\tau=\nu$; for $\sigma=[1^n]$, which is dominated by $\nu$, there is nothing to prove, and if $G$ has no edge both sides vanish. By \cite[Theorem~4.5]{alon} the constant $2/3$ cannot be raised for even $n$. Alon showed that Conjecture~1.5 of \cite{alon} implies Oliveira's conjecture on the mixing time of the interchange process \cite[Theorem~1.8]{alon}. Remark~\ref{rem:odd} gives the star's ratio for odd $n$.
+
+\section{Proof}
+
+\begin{lemma}\label{lem:nu}
+If $G$ has at least one edge, then $\lambda(G,\nu)=2W-\lambda_{\max}(L_G)\ge2W-\max_{w_{uv}>0}(d_u+d_v)$.
+\end{lemma}
+
+\begin{proof}
+The representation $\rho_\nu$ is the tensor product $\mathrm{sgn}\otimes\rho_{[n-1,1]}$ of the sign and the standard representation, so $\rho_\nu((i\,j))$ is orthogonally similar, by one change of basis for all $(i\,j)$, to $-\rho_{[n-1,1]}((i\,j))$, and $L(G,\nu)$ is orthogonally similar to $2W\,I-L(G,[n-1,1])$. The standard representation is the action on the orthogonal complement $\mathbf 1^\perp\subset\mathbb R^n$ of the constant vector, where $L(G,[n-1,1])$ acts as $L_G$; hence $\lambda(G,\nu)=2W-\lambda_{\max}(L_G)$ (see \cite{bacher} and \cite[Lemma~9]{ak}). For the bound, let $Q=D_G+A_G$ be the signless Laplacian. Since the entries of $L_G$ and $Q$ agree in absolute value and $Q$ is nonnegative, $\lambda_{\max}(L_G)\le\lambda_{\max}(Q)$, because the spectral radius of a real matrix is at most that of its entrywise absolute value. Isolated vertices contribute zero rows and columns to $Q$ and may be deleted. The matrix $D_G^{-1}QD_G$ has the same spectrum as $Q$ and row sums $d_u+d_u^{-1}\sum_vw_{uv}d_v\le d_u+\max_{v\sim u}d_v$, so $\lambda_{\max}(Q)\le\max_{w_{uv}>0}(d_u+d_v)$, since the Perron root of a nonnegative matrix is at most its largest row sum. This is the weighted form of the Anderson--Morley bound \cite{am}.
+\end{proof}
+
+Fix a transposition $t$ and a $3$-cycle $\gamma$ in $S_n$ ($n\ge3$), and put
+\[
+\xi_\mu=\frac{\chi_\mu(t)}{f_\mu},\qquad\eta_\mu=\frac{\chi_\mu(\gamma)}{f_\mu},\qquad c_\mu=1-\frac{\xi_\mu+\eta_\mu}{1+\xi_\mu}.
+\]
+For $\mu\ne[1^n]$ we have $1+\xi_\mu>0$, since $\frac12f_\mu(1+\xi_\mu)$ is the dimension of the $+1$ eigenspace of $\rho_\mu(t)$, which is nonzero because $\rho_\mu$ is not the sign representation.
+
+\begin{lemma}\label{lem:mu}
+Let $n\ge3$ and $\mu\ne[1^n]$. For every pair $u\ne v$ of vertices, $\lambda(G,\mu)\le c_\mu a_{uv}+2b_{uv}$, where $a_{uv}$ is the total weight of the edges meeting $\{u,v\}$ in exactly one vertex and $b_{uv}$ is the total weight of the edges disjoint from $\{u,v\}$.
+\end{lemma}
+
+\begin{proof}
+Let $P=\frac12(I+\rho_\mu((u\,v)))$, the orthogonal projector onto the $+1$ eigenspace of $\rho_\mu((u\,v))$; its trace is $\frac12f_\mu(1+\xi_\mu)>0$. Write $w_s=w_{ij}$ for the transposition $s=(i\,j)$. Since $\lambda(G,\mu)$ is at most the average of the Rayleigh quotient over an orthonormal basis of the range of $P$,
+\[
+\lambda(G,\mu)\le\frac{\operatorname{tr}(PL(G,\mu))}{\operatorname{tr}P}=\sum_sw_s\Bigl(1-\frac{\operatorname{tr}(P\rho_\mu(s))}{\operatorname{tr}P}\Bigr).
+\]
+For $s=(u\,v)$ the term is $0$. If $s$ meets $\{u,v\}$ in one vertex, then $(u\,v)s$ is a $3$-cycle, so $\operatorname{tr}(P\rho_\mu(s))=\frac12f_\mu(\xi_\mu+\eta_\mu)$ and the term is $c_\mu w_s$. If $s$ is disjoint from $\{u,v\}$, then $\rho_\mu(s)$ commutes with $\rho_\mu((u\,v))$, hence with $P$, and acts on the range of $P$ as an involution; so $\operatorname{tr}(P\rho_\mu(s))\ge-\operatorname{tr}P$ and the term is at most $2w_s$.
+\end{proof}
+
+\begin{lemma}\label{lem:c}
+Let $n\ge3$. Then $c_\mu\le\frac32$ for every $\mu\ne[1^n]$, with equality if and only if $\mu_1\le2$.
+\end{lemma}
+
+\begin{proof}
+From the definition, $\frac32-c_\mu=\frac12+\frac{\xi_\mu+\eta_\mu}{1+\xi_\mu}=\frac{1+3\xi_\mu+2\eta_\mu}{2(1+\xi_\mu)}$. Let $S_3\subset S_n$ be the group of permutations of $\{1,2,3\}$. Its trivial-isotypic projector is $\frac16$ times the sum of its six elements: the identity, three transpositions and two $3$-cycles. Hence $1+3\xi_\mu+2\eta_\mu=\frac{6}{f_\mu}\dim\operatorname{Fix}_{S_3}(\rho_\mu)\ge0$. By Pieri's rule \cite[Chapter~I, \S5]{mac} and the characteristic map \cite[Chapter~I, \S7]{mac}, the restriction of $\rho_\mu$ to $S_3\times S_{n-3}$ has a constituent that is trivial on $S_3$ if and only if a horizontal strip of three boxes can be removed from $\mu$. A horizontal strip removed from $\mu$ has at most $\mu_1$ boxes, and when $\mu_1\ge3$ the lowest boxes of the three rightmost columns form one. So $\operatorname{Fix}_{S_3}(\rho_\mu)\ne0$ if and only if $\mu_1\ge3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For an edge $uv$ with $w_{uv}>0$ we have $2W-d_u-d_v=a_{uv}+2b_{uv}$. By Lemmas~\ref{lem:mu} and~\ref{lem:c},
+\[
+\lambda(G,\mu)\le\tfrac32a_{uv}+2b_{uv}\le\tfrac32(a_{uv}+2b_{uv})=\tfrac32(2W-d_u-d_v).
+\]
+Choose the edge maximising $d_u+d_v$ and apply Lemma~\ref{lem:nu}.
+\end{proof}
+
+\begin{remark}\label{rem:odd}
+For a box $\square$ in row $i$ and column $j$ of $\mu$ let $\operatorname{ct}(\square)=j-i$ be its content. The Jucys--Murphy elements $X_k=\sum_{i<k}(i\,k)$ act diagonally in the Gelfand--Tsetlin basis of $\rho_\mu$, with eigenvalues the contents \cite{ov}. Since $\sum_kX_k$ is the sum of all transpositions and $\sum_kX_k^2=\binom n2+(\text{the sum of all 3-cycles})$,
+\[
+\xi_\mu=\binom n2^{-1}\sum_{\square\in\mu}\operatorname{ct}(\square),\qquad\eta_\mu=\Bigl(\sum_{\square\in\mu}\operatorname{ct}(\square)^2-\binom n2\Bigr)\Big/\Bigl(2\binom n3\Bigr).
+\]
+On the unweighted star $K_{1,n-1}$ (one centre joined by edges of weight $1$ to the other $n-1$ vertices), $\lambda(K_{1,n-1},\mu)=n-1-\max\operatorname{ct}(\square)$, the maximum over the boxes $\square$ that can be removed from $\mu$ leaving a partition (\cite[Lemma~4.2 and proof of Theorem~4.5]{alon}; see \cite[Lemma~3]{ak}). Thus $\lambda(K_{1,n-1},\nu)=n-2$. Let $n\ge5$ be odd and $\mu\ne[n],[1^n]$. If $\mu_1=k\ge3$ and $r$ rows of $\mu$ have length $k$, the last box of the $r$-th row is removable with content $k-r\ge k-n/k\ge3-n/3$. If $\mu=[2^a,1^{n-2a}]$ with $a\le(n-1)/2$, the last box of row $a$ has content $2-a\ge(5-n)/2$. Since $3-n/3\ge(5-n)/2$, the maximum is smallest at $\mu=[2^{(n-1)/2},1]$, where $\lambda(K_{1,n-1},\mu)=(3n-7)/2$. Hence
+\[
+\min_{\mu\ne[n],[1^n]}\frac{\lambda(K_{1,n-1},\nu)}{\lambda(K_{1,n-1},\mu)}=\frac{2(n-2)}{3n-7}>\frac23\qquad(n\ge5\text{ odd}),
+\]
+with values $3/4$, $5/7$ and $7/10$ at $n=5,7,9$. We ask whether $\lambda(G,\nu)\ge\frac{2(n-2)}{3n-7}\lambda(G,\mu)$ for every weighted graph $G$, every $\mu\ne[n],[1^n]$ and every odd $n\ge5$.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711) and by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning. It was also supported by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (ISF grants 2258/19 and 4101/25) and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below, running Anthropic's Claude, worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Five agents running Anthropic's Claude (Opus~5.5) took part. One found the comparison \eqref{eq:idea}, wrote the proofs and the text, and wrote and ran the programs listed under Data and code availability. One read the paper as a journal's first reader. One edited the paper, checked the citations against \cite{alon} and \cite{ak}, and reran the programs on a separate machine. Two read the paper independently as referees, one checking the proofs line by line and one the exposition and the citations. No proof assistant was used. The conjecture, the sharpness example for even $n$ and the star spectrum are due to Alon \cite{alon} and to Alon and Kozma \cite{ak}, the identity of Lemma~\ref{lem:nu} to Bacher \cite{bacher}, and the bound on $\lambda_{\max}$ to Anderson and Morley \cite{am}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\section*{Data and code availability}
+
+No data set was produced. The programs used for the numerical checks are in the repository
+\url{https://github.com/yspennstate/specht-two-thirds-column}.
+There \texttt{csigma.py} computes $c_\mu$ exactly for every $\mu\vdash n\le24$, \texttt{colopt.py} checks \eqref{eq:idea} and \eqref{eq:conj} on every unweighted graph with $4\le n\le7$, and \texttt{genchk.py} checks \eqref{eq:idea} on random weighted graphs with $4\le n\le8$. They use Python with NumPy and NetworkX, and are not part of the proofs.
+
+\begin{thebibliography}{9}
+
+\bibitem{alon}
+G.~Alon, Spectral comparison on Specht modules and mixing of the interchange process, arXiv:2610.22151 (2026).
+
+\bibitem{ak}
+G.~Alon and G.~Kozma, Ordering the representations of $S_n$ using the interchange process, \emph{Canad. Math. Bull.} \textbf{56} (2013), 13--30. \url{https://doi.org/10.4153/CMB-2011-147-2}; arXiv:1003.1710.
+
+\bibitem{am}
+W.~N.~Anderson, Jr.\ and T.~D.~Morley, Eigenvalues of the Laplacian of a graph, \emph{Linear Multilinear Algebra} \textbf{18} (1985), 141--145. \url{https://doi.org/10.1080/03081088508817681}
+
+\bibitem{bacher}
+R.~Bacher, Valeur propre minimale du laplacien de Coxeter pour le groupe sym\'etrique, \emph{J. Algebra} \textbf{167} (1994), 460--472. \url{https://doi.org/10.1006/jabr.1994.1195}
+
+\bibitem{clr}
+P.~Caputo, T.~M.~Liggett and T.~Richthammer, Proof of Aldous' spectral gap conjecture, \emph{J. Amer. Math. Soc.} \textbf{23} (2010), 831--851. \url{https://doi.org/10.1090/S0894-0347-10-00659-4}
+
+\bibitem{mac}
+I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford University Press, Oxford, 1995.
+
+\bibitem{ov}
+A.~Okounkov and A.~Vershik, A new approach to representation theory of symmetric groups, \emph{Selecta Math. (N.S.)} \textbf{2} (1996), 581--605. \url{https://doi.org/10.1007/BF02433451}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+\end{document}
