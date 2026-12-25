@@ -1,5 +1,7 @@
 # Alon's two-thirds conjecture for the representation [2,1^{n-2}] of the symmetric group
 
+Zenodo: [doi:10.5281/zenodo.24899457](https://doi.org/10.5281/zenodo.24899457) (all versions).
+
 **Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem). Work done while in research partnership with Axia (BRAG Research Partnership).
 
 For a weighted graph G on n vertices and an irreducible representation of S_n indexed by a partition mu, let lambda(G, mu) be the smallest eigenvalue of the sum over edges ij of w_ij (I - rho_mu((i j))). Alon (arXiv:2610.22151, Conjecture 1.5) conjectured that lambda(G, tau) >= (2/3) lambda(G, sigma) whenever sigma dominates tau and sigma is not the one-row partition. The paper proves the conjecture for tau = [2,1^{n-2}] and every weighted graph, by bounding both sides with 2W - max(d_u + d_v), the maximum taken over edges uv, where W is the total weight and d_u the weighted degree. For even n the constant 2/3 is attained (Alon, Theorem 4.5).
