@@ -8,7 +8,7 @@ For a weighted graph G on n vertices and an irreducible representation of S_n in
 
 ## Contents
 
-- `main.tex`, `main.pdf`: the paper.
+- `main.tex`, [`main.pdf`](main.pdf): the paper.
 - `code/`: the programs behind the numerical checks mentioned in the paper. They are not part of the proofs.
   - `yof.py`: Young's orthogonal form and the smallest eigenvalue of L(G, mu).
   - `csigma.py`: the constant c_mu in exact rational arithmetic for every partition of n <= 24.
